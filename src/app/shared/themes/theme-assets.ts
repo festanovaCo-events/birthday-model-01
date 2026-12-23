@@ -10,7 +10,7 @@ export const BASE_THEME_ANIMATIONS: ThemeAnimations = {
 };
 
 export const BASE_THEME_ASSETS: ThemeAssets = {
-  bannerImage: '',
-  music: '',
+  bannerImage: 'assets/images/celebrant-seated.jpg',
+  music: 'assets/music/sound.mp3',
   decoration: 'assets/generated/active/images/decoration.svg',
 };
