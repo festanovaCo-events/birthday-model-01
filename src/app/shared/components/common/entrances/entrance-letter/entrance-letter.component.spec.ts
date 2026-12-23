@@ -25,7 +25,7 @@ describe('EntranceLetterComponent', () => {
     component.open();
 
     expect(component.phase).toBe('sealed');
-    expect(fixture.nativeElement.querySelector('.enter-button')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.enter')).toBeNull();
   });
 
   it('opens the letter on click and emits the music choice', () => {
@@ -35,15 +35,15 @@ describe('EntranceLetterComponent', () => {
     const opened = jasmine.createSpy('accept');
     component.accept.subscribe(opened);
 
-    const opener = fixture.nativeElement.querySelector('.seal-button') as HTMLButtonElement;
+    const opener = fixture.nativeElement.querySelector('.seal') as HTMLButtonElement;
     opener.click();
     fixture.detectChanges();
 
     expect(component.phase).toBe('open');
     expect(fixture.nativeElement.textContent).toContain('Katherina');
-    expect(fixture.nativeElement.querySelector('.crest-frame')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.crest')).not.toBeNull();
 
-    const buttons = fixture.nativeElement.querySelectorAll('.enter-button') as NodeListOf<HTMLButtonElement>;
+    const buttons = fixture.nativeElement.querySelectorAll('.enter') as NodeListOf<HTMLButtonElement>;
     buttons[0].click();
     buttons[1].click();
 

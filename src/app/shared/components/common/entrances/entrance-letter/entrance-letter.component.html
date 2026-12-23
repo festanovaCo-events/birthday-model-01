@@ -1,56 +1,56 @@
-<div class="entrance-overlay" [@.disabled]="reduceMotion" (click)="onBackdrop()">
+<div class="overlay" [@.disabled]="reduceMotion" (click)="onBackdrop()">
   <div class="curtain" [class.is-open]="phase === 'open'">
-    <div class="reveal" [class.is-visible]="phase === 'open'">
-      <p class="reveal-kicker">{{ welcome.kicker }}</p>
-      <p class="reveal-names">
+    <div class="reveal" [class.shown]="phase === 'open'">
+      <p class="kicker">{{ welcome.kicker }}</p>
+      <p class="names">
         <span class="name">{{ wifeName }}</span>
         @if (husbandName) {
-          <span class="ampersand">&</span>
+          <span class="amp">&</span>
           <span class="name">{{ husbandName }}</span>
         }
       </p>
-      <span class="reveal-rule" aria-hidden="true"></span>
-      <p class="reveal-date">{{ dateLabel }}</p>
-      <p class="reveal-note" *ngIf="phase === 'open'">{{ hint }}</p>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="date">{{ dateLabel }}</p>
+      <p class="note" *ngIf="phase === 'open'">{{ hint }}</p>
       <div *ngIf="phase === 'open'" class="actions" @actions>
-        <button type="button" class="enter-button" (click)="enter(true)">
+        <button type="button" class="enter" (click)="enter(true)">
           {{ welcome.enterWithMusic }}
         </button>
-        <button type="button" class="enter-button enter-button--ghost" (click)="enter(false)">
+        <button type="button" class="enter ghost" (click)="enter(false)">
           {{ welcome.enterWithoutMusic }}
         </button>
       </div>
     </div>
 
-    <div class="panel panel-left" [@panelLeft]="phase" aria-hidden="true">
-      <img class="panel-corner panel-corner--tl" src="assets/images/florals/entrance-corner-tl.png" alt="" />
-      <img class="panel-corner panel-corner--bl" src="assets/images/florals/entrance-corner-bl.png" alt="" />
-      <span class="seal-half seal-half-left">
-        <img class="crest-frame" src="assets/images/sello-lacre.png" alt="" />
+    <div class="panel panel-l" [@panelLeft]="phase" aria-hidden="true">
+      <img class="corner tl" src="assets/images/florals/entrance-corner-tl.png" alt="" />
+      <img class="corner bl" src="assets/images/florals/entrance-corner-bl.png" alt="" />
+      <span class="half half-l">
+        <img class="crest" src="assets/images/sello-lacre.png" alt="" />
       </span>
     </div>
-    <div class="panel panel-right" [@panelRight]="phase" aria-hidden="true">
-      <img class="panel-corner panel-corner--tr" src="assets/images/florals/entrance-corner-tr.png" alt="" />
-      <img class="panel-corner panel-corner--br" src="assets/images/florals/entrance-corner-br.png" alt="" />
-      <span class="seal-half seal-half-right">
-        <img class="crest-frame" src="assets/images/sello-lacre.png" alt="" />
+    <div class="panel panel-r" [@panelRight]="phase" aria-hidden="true">
+      <img class="corner tr" src="assets/images/florals/entrance-corner-tr.png" alt="" />
+      <img class="corner br" src="assets/images/florals/entrance-corner-br.png" alt="" />
+      <span class="half half-r">
+        <img class="crest" src="assets/images/sello-lacre.png" alt="" />
       </span>
     </div>
 
     <button
       type="button"
-      class="seal-button"
-      [class.is-shaking]="nudge === 'shake'"
+      class="seal"
+      [class.shake]="nudge === 'shake'"
       [class.is-open]="phase === 'open'"
       (animationend)="onNudgeDone()"
       [disabled]="phase !== 'sealed' || !ready"
       [attr.aria-label]="phase === 'sealed' ? welcome.openLabel : null"
       (click)="open(); $event.stopPropagation()"
     >
-      <img class="crest-frame" src="assets/images/sello-lacre.png" alt="" />
+      <img class="crest" src="assets/images/sello-lacre.png" alt="" />
     </button>
 
-    <p class="tap" [class.is-gone]="phase === 'open'" [attr.aria-hidden]="phase === 'open'">
+    <p class="tap" [class.gone]="phase === 'open'" [attr.aria-hidden]="phase === 'open'">
       {{ ready ? welcome.tapToOpen : welcome.preparing }}
     </p>
   </div>
