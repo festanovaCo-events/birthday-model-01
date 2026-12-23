@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { INVITATION_MESSAGES } from '../../../constants/invitation-messages';
+import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
 
 @Component({
   selector: 'app-modal',
@@ -10,7 +10,7 @@ import { INVITATION_MESSAGES } from '../../../constants/invitation-messages';
   styleUrl: './modal.component.css',
 })
 export class ModalComponent {
-  readonly closeLabel = INVITATION_MESSAGES.close;
+  readonly closeLabel = CONFIRMATION_COPY.close;
   @Input() show = false;
   @Output() close = new EventEmitter<void>();
 

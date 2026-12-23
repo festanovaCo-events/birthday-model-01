@@ -4,14 +4,14 @@ import { FormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ToastrService } from 'ngx-toastr';
 import { filter } from 'rxjs/operators';
-import { INVITATION_MESSAGES } from '../../../constants/invitation-messages';
+import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
+import { INVITATION_MESSAGES } from '../../../constants/copy/invitation-messages.constant';
+import { GUEST_STEP_DELAY_MS } from '../../../constants/timing/ui-timing.constant';
 import { GuestList } from '../../../domain/guest-list';
 import type { ConfirmationStep } from '../../../interfaces/confirmation-step.interface';
 import { InvitationInfoResponse } from '../../../interfaces/invitation.interface';
 import { InvitationStateService } from '../../../services/invitation-state.service';
 import { ConfirmAlertComponent } from '../../common/confirm-alert/confirm-alert.component';
-
-const GUEST_STEP_DELAY_MS = 1500;
 
 @Component({
   selector: 'app-content-confirmation-modal',
@@ -23,7 +23,7 @@ const GUEST_STEP_DELAY_MS = 1500;
 export class ContentConfirmationModalComponent implements OnInit {
   @Output() closeModal = new EventEmitter<void>();
 
-  readonly copy = INVITATION_MESSAGES.wizard;
+  readonly copy = CONFIRMATION_COPY;
   currentStep: ConfirmationStep = 'confirmation';
   willAttend: boolean | null = null;
   draftName = '';
@@ -76,7 +76,7 @@ export class ContentConfirmationModalComponent implements OnInit {
   }
 
   get maximumGuestsLabel(): string {
-    return this.copy.maximumGuests(this.guestList.maximumSeats);
+    return this.copy.guestMaximum(this.guestList.maximumSeats);
   }
 
   get partialQuotasMessage(): string {

@@ -4,8 +4,9 @@ import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { combineLatest, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
-import { M01_ICON_SIZE, M01_ICON_STROKE, M01_ICONS } from '../../constants/m01-icons';
-import { MODEL_01_INFO } from '../../constants/m01-info';
+import { M01_ICON_SIZE, M01_ICON_STROKE, M01_ICONS } from '../../constants/icons/m01-icons.constant';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
+import { MODEL_01_IDENTITY } from '../../constants/identity/m01.constant';
 import { ConfirmationModalHostComponent } from '../../shared/components/confirmations/confirmation-modal-host.component';
 import { ConfirmationStatusComponent } from '../../shared/components/confirmations/confirmation-status/confirmation-status.component';
 import { DeclinedStatusComponent } from '../../shared/components/confirmations/declined-status/declined-status.component';
@@ -33,6 +34,7 @@ import {
 })
 export class M01RsvpComponent implements OnInit {
   readonly info = MODEL_01_INFO.rsvp;
+  readonly identity = MODEL_01_IDENTITY.rsvp;
   readonly icons = M01_ICONS;
   readonly iconSize = M01_ICON_SIZE;
   readonly iconStroke = M01_ICON_STROKE;

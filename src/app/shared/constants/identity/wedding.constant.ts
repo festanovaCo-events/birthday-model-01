@@ -1,4 +1,4 @@
-import { ACTIVE_THEME } from '../themes/active-theme';
+import { ACTIVE_THEME } from '../../themes/active-theme';
 import {
   buildGoogleCalendarUrl,
   formatBannerDate,
@@ -9,7 +9,7 @@ import {
   formatModelTime,
   instagramExploreUrl,
   toGoogleCalendarStamp,
-} from '../utils/wedding-datetime';
+} from '../../utils/wedding-datetime';
 
 const CELEBRANT_NAME = 'Katherina';
 const HASHTAG = '#Katherina20';
@@ -53,21 +53,6 @@ export const WEDDING_INFO = {
   entrance: entranceAnimation(),
   documentTitle: `Invitación de ${CELEBRANT_NAME}`,
 
-  welcome: {
-    kicker: 'Bienvenidos a mi cumpleaños',
-    heartTitleLead: 'Bienvenidos a la invitación de',
-    preparing: 'Preparando tu invitación',
-    tapToOpen: 'Toca para abrir',
-    musicNote: 'La música de fondo es parte de la experiencia',
-    enterWithMusic: 'INGRESAR CON MÚSICA',
-    enterWithoutMusic: 'INGRESAR SIN MÚSICA',
-    openLabel: 'Abrir la invitación',
-  },
-
-  credits: {
-    line: 'Desarrollado por AdCarryStudios 🚀',
-  },
-
   couple: {
     husbandName: '',
     wifeName: CELEBRANT_NAME,
@@ -78,7 +63,6 @@ export const WEDDING_INFO = {
   confirmation: {
     deadline: CONFIRMATION_DEADLINE,
     deadlineLabel: formatLongDate(CONFIRMATION_DEADLINE),
-    question: '¿Asistes a mi cumpleaños?',
   },
 
   dates: {
@@ -148,14 +132,5 @@ export const WEDDING_INFO = {
       hashtag: HASHTAG,
       url: instagramExploreUrl(HASHTAG),
     },
-  },
-
-  expired: {
-    kicker: 'Invitación de cumpleaños',
-    pendingLead: 'Tienes una invitación pendiente para el cumpleaños de',
-    hostsNote: 'La familia ya confirmó los arreglos finales con base en las respuestas recibidas a tiempo.',
-    contactNote: 'con la familia.',
-    footerNote: 'Si tienes dudas, contacta a la familia.',
-    iframeTitle: 'Invitación de cumpleaños',
   },
 };

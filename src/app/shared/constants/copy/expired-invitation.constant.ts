@@ -1,0 +1,26 @@
+export const EXPIRED_INVITATION_COPY = {
+  kicker: 'Invitación de cumpleaños',
+  greeting: 'Hola,',
+  pendingLead: 'Tienes una invitación pendiente para el cumpleaños de',
+  pendingTail: 'Sin embargo, hay algo importante que debes saber.',
+  meaningTitle: '¿Qué significa esto?',
+  placeLead: 'Tu lugar en la lista de invitados',
+  placeEmphasis: 'ya no está reservado',
+  placeTail: 'para esta celebración.',
+  arrangements:
+    'La familia ya confirmó los arreglos finales con base en las respuestas recibidas a tiempo.',
+  errorLead: 'Si crees que hay un error,',
+  errorEmphasis: 'comunícate directamente',
+  errorTail: 'con la familia.',
+  footnote:
+    'Puedes seguir viendo la invitación como recuerdo, pero recuerda que ya no estás confirmado para asistir. Si tienes dudas, contacta a la familia.',
+  fallbackName: 'Invitado',
+  cardTitle: 'Ver la invitación de todos modos',
+  readOnly: 'Solo lectura — ya no estás confirmado para asistir',
+  openTab: 'Abrir en nueva pestaña',
+  iframeTitle: 'Invitación de cumpleaños',
+  bannerTitle: 'La fecha límite para confirmar tu asistencia ya pasó',
+  bannerDeadlineLead: 'El plazo para aceptar esta invitación venció el',
+  bannerDeadlineTail: 'Ya no estás registrado como asistente confirmado.',
+  bannerStatus: 'No confirmado',
+} as const;

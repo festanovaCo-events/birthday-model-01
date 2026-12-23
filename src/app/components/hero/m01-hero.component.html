@@ -1,12 +1,12 @@
 <section class="m01-hero">
-  <img class="m01-hero__floral m01-hero__floral--tl" [src]="hero.floralTop" alt="" />
+  <img class="m01-hero__floral m01-hero__floral--tl" [src]="assets.floralTop" alt="" />
   <div class="m01-hero__stage">
     <div class="m01-hero__intro">
-      <p class="m01-hero__quote">{{ hero.quote }}</p>
+      <p class="m01-hero__quote">{{ identity.quote }}</p>
       <p class="m01-hero__kicker">{{ hero.kicker }}</p>
-      <h1 class="m01-hero__name">{{ hero.name }}</h1>
-      <img class="m01-hero__age-art" [src]="hero.ageArt" [alt]="hero.ageNumber" />
-      <p class="m01-hero__age">{{ hero.ageLabel }}</p>
+      <h1 class="m01-hero__name">{{ identity.name }}</h1>
+      <img class="m01-hero__age-art" [src]="assets.ageArt" [alt]="identity.ageNumber" />
+      <p class="m01-hero__age">{{ identity.ageLabel }}</p>
       <div class="m01-hero__divider" aria-hidden="true">
         <span></span>
         <span class="m01-hero__diamond"></span>
@@ -77,9 +77,9 @@
         </div>
       </div>
     </div>
-    <img class="m01-hero__floral m01-hero__floral--br" [src]="hero.floralBottom" alt="" />
+    <img class="m01-hero__floral m01-hero__floral--br" [src]="assets.floralBottom" alt="" />
   </div>
   <figure class="m01-hero__photo-wrap">
-    <img class="m01-hero__photo" [src]="hero.photo" [alt]="hero.photoAlt" />
+    <img class="m01-hero__photo" [src]="assets.photo" [alt]="hero.photoAlt" />
   </figure>
 </section>
