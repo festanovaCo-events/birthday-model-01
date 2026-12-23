@@ -87,6 +87,13 @@ export function formatModelTime(iso: string): string {
   }).format(new Date(iso));
 }
 
+export function formatHourMinute(iso: string): string {
+  const parts = readZonedParts(iso);
+  const hour = String(parts.hour).padStart(2, '0');
+  const minute = String(parts.minute).padStart(2, '0');
+  return `${hour}:${minute}`;
+}
+
 export function buildGoogleCalendarUrl(input: {
   title: string;
   startsAt: string;
