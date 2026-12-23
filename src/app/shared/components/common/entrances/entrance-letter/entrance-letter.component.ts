@@ -7,10 +7,9 @@ import {
   transition,
   trigger,
 } from '@angular/animations';
-import { WEDDING_INFO } from '../../../../constants/wedding-info';
-
-type LetterPhase = 'sealed' | 'open';
-type NudgeState = 'idle' | 'shake';
+import { ENTRANCE_COPY } from '../../../../constants/copy/entrance.constant';
+import { WEDDING_INFO } from '../../../../constants/identity/wedding.constant';
+import type { LetterPhase, NudgeState } from '../../../../interfaces/entrance-letter.interface';
 
 @Component({
   selector: 'app-entrance-letter',
@@ -52,7 +51,7 @@ export class EntranceLetterComponent {
   phase: LetterPhase = 'sealed';
   nudge: NudgeState = 'idle';
   readonly dateLabel = WEDDING_INFO.dates.bannerDate;
-  readonly welcome = WEDDING_INFO.welcome;
+  readonly welcome = ENTRANCE_COPY;
   readonly reduceMotion =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
