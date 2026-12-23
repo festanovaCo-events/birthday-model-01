@@ -6,16 +6,10 @@ import { ToastrService } from 'ngx-toastr';
 import { filter } from 'rxjs/operators';
 import { INVITATION_MESSAGES } from '../../../constants/invitation-messages';
 import { GuestList } from '../../../domain/guest-list';
+import type { ConfirmationStep } from '../../../interfaces/confirmation-step.interface';
 import { InvitationInfoResponse } from '../../../interfaces/invitation.interface';
 import { InvitationStateService } from '../../../services/invitation-state.service';
 import { ConfirmAlertComponent } from '../../common/confirm-alert/confirm-alert.component';
-
-type ConfirmationStep =
-  | 'confirmation'
-  | 'loading'
-  | 'guests'
-  | 'decline-confirmation'
-  | 'partial-quotas-confirmation';
 
 const GUEST_STEP_DELAY_MS = 1500;
 
@@ -29,6 +23,7 @@ const GUEST_STEP_DELAY_MS = 1500;
 export class ContentConfirmationModalComponent implements OnInit {
   @Output() closeModal = new EventEmitter<void>();
 
+  readonly copy = INVITATION_MESSAGES.wizard;
   currentStep: ConfirmationStep = 'confirmation';
   willAttend: boolean | null = null;
   draftName = '';
@@ -68,22 +63,24 @@ export class ContentConfirmationModalComponent implements OnInit {
     return this.guestList.names;
   }
 
-  get additionalGuests(): readonly string[] {
-    return this.guestList.additionalGuests;
-  }
-
-  get maximumAdditionalGuests(): number {
-    return this.guestList.additionalSeatLimit;
+  get maximumSeats(): number {
+    return this.guestList.maximumSeats;
   }
 
   get canAddMoreGuests(): boolean {
     return this.guestList.canAddMore;
   }
 
+  get guestListLabel(): string {
+    return this.copy.guestList(this.guestList.names.length, this.guestList.maximumSeats);
+  }
+
+  get maximumGuestsLabel(): string {
+    return this.copy.maximumGuests(this.guestList.maximumSeats);
+  }
+
   get partialQuotasMessage(): string {
-    const registered = this.guestList.names.length;
-    const seats = this.guestList.maximumSeats;
-    return `Solo estás registrando ${registered} de ${seats} cupos.`;
+    return this.copy.partialQuotas(this.guestList.names.length, this.guestList.maximumSeats);
   }
 
   onConfirmChange(): void {

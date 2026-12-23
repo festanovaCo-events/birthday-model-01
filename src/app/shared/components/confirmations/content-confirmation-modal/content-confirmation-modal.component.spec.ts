@@ -63,8 +63,16 @@ describe('ContentConfirmationModalComponent', () => {
     expect(component.currentStep).toBe('loading');
     tick(1500);
     expect(component.currentStep).toBe('guests');
-    expect(component.maximumAdditionalGuests).toBe(1);
+    expect(component.maximumSeats).toBe(2);
+    expect(component.names).toEqual(['Jorge Mestre']);
+    expect(component.guestListLabel).toBe('Lista de acompañantes (1/2):');
     expect(component.partialQuotasMessage).toBe('Solo estás registrando 1 de 2 cupos.');
+
+    fixture.detectChanges();
+    const assigned = fixture.nativeElement.querySelector('.confirmation-flow__assigned');
+    const removeButtons = fixture.nativeElement.querySelectorAll('.confirmation-flow__remove');
+    expect(assigned?.textContent?.trim()).toBe('Asignado');
+    expect(removeButtons.length).toBe(0);
   }));
 
   it('declines the invitation after the guest confirms they will not attend', () => {
