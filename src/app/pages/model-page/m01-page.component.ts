@@ -4,7 +4,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY } from 'rxjs';
 import { catchError, filter, switchMap } from 'rxjs/operators';
-import { MODEL_01_INFO } from '../../constants/m01-info';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
+import { APP_ROUTES, PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE, TOKEN_QUERY_PARAM } from '../../shared/constants/navigation/app-routes.constant';
 import { M01HeroComponent } from '../../components/hero/m01-hero.component';
 import { M01CalendarComponent } from '../../components/calendar/m01-calendar.component';
 import { M01CountdownComponent } from '../../components/countdown/m01-countdown.component';
@@ -58,8 +59,8 @@ export class M01PageComponent implements OnInit {
     this.route.queryParams
       .pipe(
         switchMap((params) => {
-          this.isPreviewMode = params['preview'] === '1';
-          const invitationToken = typeof params['token'] === 'string' ? params['token'] : undefined;
+          this.isPreviewMode = params[PREVIEW_QUERY_PARAM] === PREVIEW_QUERY_VALUE;
+          const invitationToken = typeof params[TOKEN_QUERY_PARAM] === 'string' ? params[TOKEN_QUERY_PARAM] : undefined;
 
           if (!invitationToken) {
             this.invitationLoadPending = false;
@@ -113,7 +114,7 @@ export class M01PageComponent implements OnInit {
 
     const status = data.data.invitation.status;
     if (!this.isPreviewMode && shouldShowExpiredInvitationPage(status)) {
-      void this.router.navigate(['/expired'], {
+      void this.router.navigate([APP_ROUTES.expired], {
         queryParamsHandling: 'preserve',
         replaceUrl: true,
       });

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { MODEL_01_INFO } from '../../constants/m01-info';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
+import { MODEL_01_IDENTITY } from '../../constants/identity/m01.constant';
 import { buildMonthWeeks } from '../../shared/utils/month-calendar';
 
 @Component({
@@ -9,5 +10,6 @@ import { buildMonthWeeks } from '../../shared/utils/month-calendar';
 })
 export class M01CalendarComponent {
   readonly calendar = MODEL_01_INFO.calendar;
-  readonly weeks = buildMonthWeeks(MODEL_01_INFO.calendar.startsAt);
+  readonly identity = MODEL_01_IDENTITY.calendar;
+  readonly weeks = buildMonthWeeks(MODEL_01_IDENTITY.calendar.startsAt);
 }

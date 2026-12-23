@@ -7,11 +7,11 @@
     />
   </div>
   <p class="m01-venue__kicker">{{ venue.kicker }}</p>
-  <p class="m01-venue__time">{{ venue.time }}</p>
-  <h2 class="m01-venue__place">{{ venue.place }}</h2>
-  <p class="m01-venue__address">{{ venue.address }}</p>
+  <p class="m01-venue__time">{{ identity.time }}</p>
+  <h2 class="m01-venue__place">{{ identity.place }}</h2>
+  <p class="m01-venue__address">{{ identity.address }}</p>
   <div class="m01-venue__actions">
-    <a class="m01-button" [href]="venue.mapsUrl" target="_blank" rel="noopener">{{ venue.mapsButton }}</a>
-    <a class="m01-button m01-button--ghost" [href]="venue.calendarUrl" target="_blank" rel="noopener">{{ venue.calendarButton }}</a>
+    <a class="m01-button" [href]="identity.mapsUrl" target="_blank" rel="noopener">{{ venue.mapsButton }}</a>
+    <a class="m01-button m01-button--ghost" [href]="identity.calendarUrl" target="_blank" rel="noopener">{{ venue.calendarButton }}</a>
   </div>
 </section>
