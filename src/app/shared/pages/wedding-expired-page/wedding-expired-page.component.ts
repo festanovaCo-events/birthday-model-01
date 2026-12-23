@@ -21,6 +21,7 @@ import { shouldShowExpiredInvitationPage } from '../../utils/confirmation-deadli
 export class WeddingExpiredPageComponent implements OnInit {
   readonly coupleName = WEDDING_INFO.couple.fullName;
   readonly deadline = WEDDING_INFO.confirmation.deadlineLabel;
+  readonly expired = WEDDING_INFO.expired;
   readonly inviteeName$ = inject(InvitationStateService).hostName$.pipe(
     map((name) => name?.split(' ')[0] || 'Invitado'),
   );

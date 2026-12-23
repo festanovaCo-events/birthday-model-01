@@ -30,9 +30,7 @@
   gap: 10px;
   padding: 28px 24px 36px;
   text-align: center;
-  background:
-    radial-gradient(ellipse 70% 50% at 50% 20%, rgba(201, 168, 76, 0.12), transparent 70%),
-    var(--theme-primary, #0b2e2a);
+  background: var(--theme-primary, #0b2e2a);
   opacity: 0;
   transform: scale(0.96);
   transition:
@@ -45,37 +43,13 @@
   transform: none;
 }
 
-.reveal-crest {
-  position: relative;
-  width: 88px;
-  height: 88px;
-  margin-bottom: 6px;
-  display: grid;
-  place-items: center;
-}
-
-.reveal-crest img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.reveal-crest span {
-  position: relative;
-  z-index: 1;
-  color: var(--theme-accent, #c9a84c);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 18px;
-  letter-spacing: 0.08em;
-}
-
 .reveal-kicker {
   margin: 0;
+  max-width: 18rem;
   color: rgba(247, 243, 235, 0.72);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -90,10 +64,10 @@
 .name,
 .ampersand {
   font-family: Georgia, 'Times New Roman', serif;
-  color: var(--theme-accent, #c9a84c);
 }
 
 .name {
+  color: var(--color-gold, #bfa880);
   font-size: 42px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -101,6 +75,7 @@
 
 .ampersand {
   font-family: 'Great Vibes', cursive;
+  color: var(--theme-accent, #c9a84c);
   font-size: 28px;
   margin: 2px 0;
 }
@@ -311,29 +286,41 @@
 }
 
 .enter-button {
-  border: 1px solid var(--theme-accent, #c9a84c);
+  border: 1px solid var(--theme-surface, #f7fbfd);
   border-radius: 4px;
-  background: var(--theme-accent, #c9a84c);
-  color: var(--theme-primary-dark, #071f1c);
+  background: var(--theme-surface, #f7fbfd);
+  color: var(--theme-primary-dark, #3d5870);
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 0.06em;
   padding: 10px 22px;
   cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .enter-button--ghost {
-  background: transparent;
-  color: #f7f3eb;
+  border-color: var(--theme-surface, #f7fbfd);
+  background: var(--theme-primary-dark, #3d5870);
+  color: var(--theme-surface, #f7fbfd);
 }
 
 .enter-button:hover {
-  background: #d4b65c;
-  color: #071f1c;
+  border-color: var(--theme-primary-light, #d6e4ef);
+  background: var(--theme-primary-light, #d6e4ef);
+  color: var(--theme-primary-dark, #3d5870);
+}
+
+.enter-button--ghost:hover {
+  border-color: var(--theme-primary-light, #d6e4ef);
+  background: color-mix(in srgb, var(--theme-primary-dark, #3d5870) 72%, var(--theme-primary, #5b7c99));
+  color: var(--theme-surface, #f7fbfd);
 }
 
 .enter-button:focus-visible {
-  outline: 2px solid #f7f3eb;
+  outline: 2px solid var(--theme-surface, #f7fbfd);
   outline-offset: 3px;
 }
 

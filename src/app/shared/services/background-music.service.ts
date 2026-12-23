@@ -10,6 +10,19 @@ export class BackgroundMusicService {
     return this.playing;
   }
 
+  get loop(): boolean {
+    return this.audio?.loop ?? WEDDING_INFO.music.loop;
+  }
+
+  get progress(): number {
+    const audio = this.audio;
+    if (!audio || !Number.isFinite(audio.duration) || audio.duration === 0) {
+      return 0;
+    }
+
+    return audio.currentTime / audio.duration;
+  }
+
   play(): void {
     this.ensureAudio();
     const audio = this.audio;
@@ -36,6 +49,49 @@ export class BackgroundMusicService {
 
     this.play();
     return true;
+  }
+
+  restart(): void {
+    this.ensureAudio();
+    if (!this.audio) {
+      return;
+    }
+
+    this.audio.currentTime = 0;
+  }
+
+  seek(ratio: number): void {
+    this.ensureAudio();
+    const audio = this.audio;
+    if (!audio) {
+      return;
+    }
+
+    const applySeek = (): void => {
+      if (!Number.isFinite(audio.duration) || audio.duration === 0) {
+        return;
+      }
+
+      const boundedRatio = Math.min(1, Math.max(0, ratio));
+      audio.currentTime = boundedRatio * audio.duration;
+    };
+
+    if (audio.readyState >= HTMLMediaElement.HAVE_METADATA) {
+      applySeek();
+      return;
+    }
+
+    audio.addEventListener('loadedmetadata', applySeek, { once: true });
+  }
+
+  toggleLoop(): boolean {
+    this.ensureAudio();
+    if (!this.audio) {
+      return WEDDING_INFO.music.loop;
+    }
+
+    this.audio.loop = !this.audio.loop;
+    return this.audio.loop;
   }
 
   private ensureAudio(): void {

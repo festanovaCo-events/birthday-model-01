@@ -1,6 +1,7 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { WEDDING_INFO } from '../../constants/wedding-info';
 
 @Component({
   selector: 'app-invitation-card',
@@ -12,6 +13,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 export class InvitationCardComponent implements OnChanges {
   /** URL absoluta de la invitación (con token). Se abre en iframe con preview=1. */
   @Input() invitationUrl = '';
+  readonly iframeTitle = WEDDING_INFO.expired.iframeTitle;
 
   isOpen = false;
   /** Hasta un clic, una capa tapa el iframe para que el scroll sea de la página. */

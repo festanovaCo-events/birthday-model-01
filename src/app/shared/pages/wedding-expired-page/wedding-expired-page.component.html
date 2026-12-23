@@ -10,7 +10,7 @@
       </div>
 
       <p class="text-xs tracking-[0.25em] uppercase text-accent">
-        Invitación de boda
+        {{ expired.kicker }}
       </p>
 
       <h1 class="font-cookie text-4xl md:text-5xl text-heading leading-snug">
@@ -18,7 +18,7 @@
       </h1>
 
       <p class="text-sm text-theme-text max-w-sm leading-relaxed">
-        Tienes una invitación pendiente para la boda de
+        {{ expired.pendingLead }}
         <span class="font-semibold text-heading">{{ coupleName }}</span>.
         Sin embargo, hay algo importante que debes saber.
       </p>
@@ -42,7 +42,7 @@
         <li class="flex items-start gap-2.5">
           <span aria-hidden="true" class="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
           <span>
-            Los novios han confirmado los arreglos finales con base en los RSVPs recibidos a tiempo.
+            {{ expired.hostsNote }}
           </span>
         </li>
         <li class="flex items-start gap-2.5">
@@ -50,7 +50,7 @@
           <span>
             Si crees que hay un error,
             <strong class="text-heading font-semibold">comunícate directamente</strong>
-            con los novios.
+            {{ expired.contactNote }}
           </span>
         </li>
       </ul>
@@ -61,7 +61,7 @@
     <footer class="text-center">
       <p class="text-xs text-muted leading-relaxed max-w-md mx-auto">
         Puedes seguir viendo la invitación como recuerdo, pero recuerda que ya no
-        estás confirmado para asistir. Si tienes dudas, contacta a los novios.
+        estás confirmado para asistir. {{ expired.footerNote }}
       </p>
     </footer>
   </div>

@@ -52,18 +52,19 @@ export class EntranceLetterComponent {
   phase: LetterPhase = 'sealed';
   nudge: NudgeState = 'idle';
   readonly dateLabel = WEDDING_INFO.dates.bannerDate;
+  readonly welcome = WEDDING_INFO.welcome;
   readonly reduceMotion =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   get hint(): string {
     if (this.phase === 'open') {
-      return 'La música de fondo es parte de la experiencia';
+      return this.welcome.musicNote;
     }
     if (!this.ready) {
-      return 'Preparando tu invitación';
+      return this.welcome.preparing;
     }
-    return 'Toca para abrir';
+    return this.welcome.tapToOpen;
   }
 
   open(): void {
