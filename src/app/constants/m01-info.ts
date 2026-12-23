@@ -1,0 +1,102 @@
+import { WEDDING_INFO } from '../shared/constants/wedding-info';
+import type { CountdownUnit } from './countdown-units';
+
+export const MODEL_01_INFO = {
+  hero: {
+    quote: WEDDING_INFO.quote.text,
+    kicker: 'Cumpleaños',
+    name: WEDDING_INFO.couple.fullName,
+    ageNumber: '20',
+    ageLabel: 'Veinte años',
+    ageArt: 'assets/images/age-twenty.jpg',
+    photo: 'assets/images/celebrant-seated.jpg',
+    photoAlt: 'Katherina sentada con vestido azul',
+    floralTop: 'assets/images/florals/floral-tl.jpg',
+    floralBottom: 'assets/images/florals/floral-br-hero.jpg',
+    playLabel: 'Dale play',
+    pauseLabel: 'Pausar',
+    progressLabel: 'Progreso de la canción',
+    shuffleLabel: 'Aleatorio',
+    previousLabel: 'Canción anterior',
+    nextLabel: 'Canción siguiente',
+    repeatLabel: 'Repetir',
+  },
+  calendar: {
+    weekday: WEDDING_INFO.dates.weekday,
+    month: WEDDING_INFO.dates.month,
+    day: WEDDING_INFO.dates.day,
+    year: WEDDING_INFO.dates.year,
+    hoursLabel: WEDDING_INFO.dates.hoursLabel,
+    monthTitle: 'El gran día',
+    weekdays: ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'],
+    startsAt: WEDDING_INFO.dates.countdownDate,
+  },
+  countdown: {
+    kicker: 'Solo faltan',
+    units: {
+      days: 'Días',
+      hours: 'Horas',
+      minutes: 'Minutos',
+      seconds: 'Segundos',
+    } satisfies Record<CountdownUnit, string>,
+    startsAt: WEDDING_INFO.dates.countdownDate,
+  },
+  venue: {
+    kicker: 'Recepción',
+    time: WEDDING_INFO.events.party.time,
+    place: WEDDING_INFO.events.party.place,
+    address: WEDDING_INFO.events.party.address,
+    mapsUrl: WEDDING_INFO.events.party.mapsUrl,
+    calendarUrl: WEDDING_INFO.events.party.calendarUrl,
+    mapsButton: 'Ver ubicación',
+    calendarButton: 'Agendar la fecha',
+  },
+  dressCode: {
+    title: 'Código de vestimenta',
+    code: WEDDING_INFO.sections.dressCode.code,
+  },
+  gifts: {
+    title: 'Sugerencia de regalo',
+    description: WEDDING_INFO.sections.gifts.description,
+    aliasLabel: WEDDING_INFO.sections.gifts.aliasLabel,
+    alias: WEDDING_INFO.sections.gifts.alias,
+    holderLabel: WEDDING_INFO.sections.gifts.holderLabel,
+    holder: WEDDING_INFO.sections.gifts.holder,
+  },
+  rsvp: {
+    title: 'Confirmar asistencia',
+    text: 'Agradecemos que confirmes tu asistencia antes del',
+    deadline: WEDDING_INFO.confirmation.deadlineLabel,
+    buttonText: 'Confirmar',
+    responded: {
+      confirmed: {
+        kicker: 'Gracias',
+        title: 'Ya confirmaste tu asistencia',
+        text: 'Estamos emocionados de celebrar contigo este día especial.',
+        guestsLabel: 'Invitados confirmados',
+      },
+      declined: {
+        kicker: 'Respuesta recibida',
+        title: 'Has confirmado que no asistirás',
+        text: 'Lamentamos que no puedas acompañarnos. ¡Esperamos verte en otra ocasión especial!',
+      },
+      error: {
+        kicker: 'Aviso',
+        title: 'Algo salió mal',
+        text: 'No pudimos cargar tu información de invitación en este momento.',
+        hint: 'Intenta recargar la página o contacta a la familia.',
+      },
+    },
+  },
+  closing: {
+    lead: 'Esperamos contar con tu presencia.',
+    thanks: '¡Muchas gracias!',
+    floral: 'assets/images/florals/floral-br.jpg',
+  },
+  guide: {
+    title: 'No olvides confirmar tu asistencia',
+    body: 'Tu confirmación nos ayuda a organizar todo. Solo te tomará un momento.',
+    confirm: 'Confirmar asistencia',
+    later: 'Más tarde',
+  },
+};

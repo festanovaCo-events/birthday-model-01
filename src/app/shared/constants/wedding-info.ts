@@ -3,26 +3,24 @@ import {
   buildGoogleCalendarUrl,
   formatBannerDate,
   formatEventDateLabel,
+  formatHourMinute,
   formatLongDate,
+  formatModelDate,
+  formatModelTime,
   instagramExploreUrl,
   toGoogleCalendarStamp,
 } from '../utils/wedding-datetime';
 
-const HUSBAND_NAME = 'Alex';
-const WIFE_NAME = 'Sam';
-const HASHTAG = `#${HUSBAND_NAME}&${WIFE_NAME}`;
-const CALENDAR_DETAILS = 'Te esperamos en este momento especial.';
+const CELEBRANT_NAME = 'Katherina';
+const HASHTAG = '#Katherina20';
+const CALENDAR_DETAILS = 'Te esperamos para celebrar este cumpleaños.';
+const EVENT_DAY = '2027-03-26';
+const PARTY_START = at('21:30:00');
+const PARTY_END = '2027-03-27T05:00:00-05:00';
+const CONFIRMATION_DEADLINE = '2027-03-12T23:59:59-05:00';
 
-const CEREMONY_START = '2026-09-12T17:00:00-05:00';
-const CEREMONY_END = '2026-09-12T18:00:00-05:00';
-const PARTY_START = '2026-09-12T19:30:00-05:00';
-const PARTY_END = '2026-09-12T23:00:00-05:00';
-const CONFIRMATION_DEADLINE = '2026-11-20T23:59:59-05:00';
-
-const CEREMONY_PLACE = 'Lugar de la ceremonia';
-const CEREMONY_ADDRESS = 'Dirección de la ceremonia';
-const PARTY_PLACE = 'Lugar de la fiesta';
-const PARTY_ADDRESS = 'Dirección de la fiesta';
+const VENUE_PLACE = 'Nombre del Salón';
+const VENUE_ADDRESS = 'Calle 1234, Localidad';
 
 /** Entrada: 'letter' abre una carta al hacer clic; 'heart' usa el loader del corazón. */
 export type EntranceAnimation = 'heart' | 'letter';
@@ -31,9 +29,17 @@ function entranceAnimation(): EntranceAnimation {
   return 'letter';
 }
 
+function at(time: string): string {
+  return `${EVENT_DAY}T${time}-05:00`;
+}
+
+function mapsUrl(query: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
 function calendarUrl(title: string, startsAt: string, endsAt: string, location: string): string {
   return buildGoogleCalendarUrl({
-    title: `Boda de ${HUSBAND_NAME} y ${WIFE_NAME} (${title})`,
+    title: `Cumpleaños de ${CELEBRANT_NAME} (${title})`,
     startsAt,
     endsAt,
     location,
@@ -41,58 +47,70 @@ function calendarUrl(title: string, startsAt: string, endsAt: string, location: 
   });
 }
 
+const DATE_PARTS = formatModelDate(PARTY_START);
+
 export const WEDDING_INFO = {
   entrance: entranceAnimation(),
+  documentTitle: `Invitación de ${CELEBRANT_NAME}`,
+
+  welcome: {
+    kicker: 'Bienvenidos a mi cumpleaños',
+    heartTitleLead: 'Bienvenidos a la invitación de',
+    preparing: 'Preparando tu invitación',
+    tapToOpen: 'Toca para abrir',
+    musicNote: 'La música de fondo es parte de la experiencia',
+    enterWithMusic: 'INGRESAR CON MÚSICA',
+    enterWithoutMusic: 'INGRESAR SIN MÚSICA',
+    openLabel: 'Abrir la invitación',
+  },
+
+  credits: {
+    line: 'Desarrollado por AdCarryStudios 🚀',
+  },
 
   couple: {
-    husbandName: HUSBAND_NAME,
-    wifeName: WIFE_NAME,
-    fullName: `${HUSBAND_NAME} & ${WIFE_NAME}`,
+    husbandName: '',
+    wifeName: CELEBRANT_NAME,
+    fullName: CELEBRANT_NAME,
     hashtag: HASHTAG,
   },
 
   confirmation: {
     deadline: CONFIRMATION_DEADLINE,
     deadlineLabel: formatLongDate(CONFIRMATION_DEADLINE),
+    question: '¿Asistes a mi cumpleaños?',
   },
 
   dates: {
-    bannerDate: formatBannerDate(CEREMONY_START),
-    weddingDate: CEREMONY_START,
-    ceremonyDate: formatEventDateLabel(CEREMONY_START),
+    bannerDate: formatBannerDate(PARTY_START),
+    weddingDate: PARTY_START,
+    countdownDate: PARTY_START,
     partyDate: formatEventDateLabel(PARTY_START),
-    ceremonyDateTimeISO: toGoogleCalendarStamp(CEREMONY_START),
-    ceremonyEndDateTimeISO: toGoogleCalendarStamp(CEREMONY_END),
+    weekday: DATE_PARTS.dayOfWeek,
+    month: DATE_PARTS.month,
+    day: DATE_PARTS.day,
+    year: DATE_PARTS.year,
+    hoursLabel: `${formatHourMinute(PARTY_START)} a ${formatHourMinute(PARTY_END)}hs`,
     partyDateTimeISO: toGoogleCalendarStamp(PARTY_START),
     partyEndDateTimeISO: toGoogleCalendarStamp(PARTY_END),
   },
 
   quote: {
-    text: 'Una frase de la pareja va aquí.',
+    text: 'Quiero celebrar mis 20 años con las personas que más quiero.',
   },
 
   events: {
-    ceremony: {
-      title: 'Ceremonia',
-      place: CEREMONY_PLACE,
-      address: CEREMONY_ADDRESS,
-      location: 'Dirección de la ceremonia',
-      date: formatEventDateLabel(CEREMONY_START),
-      startsAt: CEREMONY_START,
-      endsAt: CEREMONY_END,
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bogota',
-      calendarUrl: calendarUrl('Ceremonia', CEREMONY_START, CEREMONY_END, `${CEREMONY_PLACE}, ${CEREMONY_ADDRESS}`),
-    },
     party: {
       title: 'Fiesta',
-      place: PARTY_PLACE,
-      address: PARTY_ADDRESS,
-      location: 'Dirección de la fiesta',
+      time: formatModelTime(PARTY_START),
+      place: VENUE_PLACE,
+      address: VENUE_ADDRESS,
+      location: VENUE_ADDRESS,
       date: formatEventDateLabel(PARTY_START),
       startsAt: PARTY_START,
       endsAt: PARTY_END,
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bogota',
-      calendarUrl: calendarUrl('Fiesta', PARTY_START, PARTY_END, `${PARTY_PLACE}, ${PARTY_ADDRESS}`),
+      mapsUrl: mapsUrl(`${VENUE_PLACE}, ${VENUE_ADDRESS}`),
+      calendarUrl: calendarUrl('Fiesta', PARTY_START, PARTY_END, `${VENUE_PLACE}, ${VENUE_ADDRESS}`),
     },
   },
 
@@ -111,8 +129,17 @@ export const WEDDING_INFO = {
 
   sections: {
     gifts: {
-      title: 'Regalos',
-      description: 'El texto de la sección de regalos va aquí.',
+      title: 'Regalo',
+      description:
+        'Para mí lo más importante es tu presencia, pero si quieres hacerme un regalo, te dejo mis datos bancarios:',
+      aliasLabel: 'ALIAS',
+      alias: 'XXXXXX',
+      holderLabel: 'Titular',
+      holder: 'Nombre',
+    },
+    dressCode: {
+      title: 'Dress Code',
+      code: 'Formal - Elegante',
     },
     instagram: {
       title: 'Fotos del día',
@@ -121,5 +148,14 @@ export const WEDDING_INFO = {
       hashtag: HASHTAG,
       url: instagramExploreUrl(HASHTAG),
     },
+  },
+
+  expired: {
+    kicker: 'Invitación de cumpleaños',
+    pendingLead: 'Tienes una invitación pendiente para el cumpleaños de',
+    hostsNote: 'La familia ya confirmó los arreglos finales con base en las respuestas recibidas a tiempo.',
+    contactNote: 'con la familia.',
+    footerNote: 'Si tienes dudas, contacta a la familia.',
+    iframeTitle: 'Invitación de cumpleaños',
   },
 };

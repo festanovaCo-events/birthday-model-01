@@ -1,0 +1,2 @@
+export const HERO_PLAYER_PROGRESS_MAX = 100;
+export const HERO_PLAYER_TICK_MS = 250;
