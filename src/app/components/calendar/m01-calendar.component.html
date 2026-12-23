@@ -1,0 +1,42 @@
+<section class="m01-calendar">
+  <div class="m01-calendar__date">
+    <div class="m01-calendar__side">
+      <span>{{ calendar.weekday }}</span>
+      <span class="m01-calendar__rule" aria-hidden="true"></span>
+    </div>
+    <div class="m01-calendar__main">
+      <span class="m01-calendar__month">{{ calendar.month }}</span>
+      <strong>{{ calendar.day }}</strong>
+    </div>
+    <div class="m01-calendar__side">
+      <span>{{ calendar.year }}</span>
+      <span class="m01-calendar__rule" aria-hidden="true"></span>
+    </div>
+  </div>
+  <p class="m01-calendar__hours">{{ calendar.hoursLabel }}</p>
+  <p class="m01-calendar__title">{{ calendar.monthTitle }}</p>
+  <p class="m01-calendar__full">{{ calendar.day }} {{ calendar.month }} {{ calendar.year }}</p>
+  <div class="m01-calendar__grid" role="grid" [attr.aria-label]="calendar.monthTitle">
+    <div class="m01-calendar__weekdays" role="row">
+      @for (weekday of calendar.weekdays; track weekday) {
+        <span role="columnheader">{{ weekday }}</span>
+      }
+    </div>
+    @for (week of weeks; track $index) {
+      <div class="m01-calendar__week" role="row">
+        @for (cell of week; track $index) {
+          <span
+            class="m01-calendar__day"
+            role="gridcell"
+            [class.m01-calendar__day--event]="cell.isEventDay"
+            [class.m01-calendar__day--empty]="cell.day === null"
+          >
+            @if (cell.day !== null) {
+              {{ cell.day }}
+            }
+          </span>
+        }
+      </div>
+    }
+  </div>
+</section>

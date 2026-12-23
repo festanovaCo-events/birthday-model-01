@@ -1,0 +1,85 @@
+<section class="m01-hero">
+  <img class="m01-hero__floral m01-hero__floral--tl" [src]="hero.floralTop" alt="" />
+  <div class="m01-hero__stage">
+    <div class="m01-hero__intro">
+      <p class="m01-hero__quote">{{ hero.quote }}</p>
+      <p class="m01-hero__kicker">{{ hero.kicker }}</p>
+      <h1 class="m01-hero__name">{{ hero.name }}</h1>
+      <img class="m01-hero__age-art" [src]="hero.ageArt" [alt]="hero.ageNumber" />
+      <p class="m01-hero__age">{{ hero.ageLabel }}</p>
+      <div class="m01-hero__divider" aria-hidden="true">
+        <span></span>
+        <span class="m01-hero__diamond"></span>
+        <span></span>
+      </div>
+      <div class="m01-hero__player">
+        <p class="m01-hero__play-label">{{ hero.playLabel }}</p>
+        <input
+          class="m01-hero__track"
+          type="range"
+          min="0"
+          [max]="progressMax"
+          [value]="progress"
+          [style.--hero-progress]="progressPercent"
+          [attr.aria-label]="hero.progressLabel"
+          (input)="seek($event)"
+        />
+        <div class="m01-hero__controls">
+          <button
+            type="button"
+            class="m01-hero__ctrl"
+            [class.m01-hero__ctrl--on]="shuffled"
+            [attr.aria-label]="hero.shuffleLabel"
+            [attr.aria-pressed]="shuffled"
+            (click)="toggleShuffle()"
+          >
+            <hugeicons-icon [icon]="icons.shuffle" [size]="iconSize" [strokeWidth]="iconStroke" />
+          </button>
+          <button
+            type="button"
+            class="m01-hero__ctrl"
+            [attr.aria-label]="hero.previousLabel"
+            (click)="restartTrack()"
+          >
+            <hugeicons-icon [icon]="icons.previous" [size]="iconSize" [strokeWidth]="iconStroke" />
+          </button>
+          <button
+            type="button"
+            class="m01-hero__play"
+            [attr.aria-label]="playLabel"
+            [attr.aria-pressed]="playing"
+            (click)="toggleMusic()"
+          >
+            @if (playing) {
+              <span class="m01-hero__pause" aria-hidden="true"></span>
+            } @else {
+              <span class="m01-hero__triangle" aria-hidden="true"></span>
+            }
+          </button>
+          <button
+            type="button"
+            class="m01-hero__ctrl"
+            [attr.aria-label]="hero.nextLabel"
+            (click)="restartTrack()"
+          >
+            <hugeicons-icon [icon]="icons.next" [size]="iconSize" [strokeWidth]="iconStroke" />
+          </button>
+          <button
+            type="button"
+            class="m01-hero__ctrl"
+            [class.m01-hero__ctrl--on]="looping"
+            [attr.aria-label]="hero.repeatLabel"
+            [attr.aria-pressed]="looping"
+            (click)="toggleRepeat()"
+          >
+            <hugeicons-icon [icon]="icons.repeat" [size]="iconSize" [strokeWidth]="iconStroke" />
+          </button>
+        </div>
+      </div>
+    </div>
+    <img class="m01-hero__floral m01-hero__floral--br" [src]="hero.floralBottom" alt="" />
+  </div>
+  <figure class="m01-hero__photo-wrap">
+    <img class="m01-hero__photo" [src]="hero.photo" [alt]="hero.photoAlt" />
+  </figure>
+</section>

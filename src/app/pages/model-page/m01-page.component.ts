@@ -4,10 +4,15 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY } from 'rxjs';
 import { catchError, filter, switchMap } from 'rxjs/operators';
-import { ModelHeroComponent } from '../../components/hero/model-hero.component';
-import { ModelEventsComponent } from '../../components/events/model-events.component';
-import { ModelGiftsComponent } from '../../components/gifts/model-gifts.component';
-import { ModelRsvpComponent } from '../../components/rsvp/model-rsvp.component';
+import { MODEL_01_INFO } from '../../constants/m01-info';
+import { M01HeroComponent } from '../../components/hero/m01-hero.component';
+import { M01CalendarComponent } from '../../components/calendar/m01-calendar.component';
+import { M01CountdownComponent } from '../../components/countdown/m01-countdown.component';
+import { M01EventsComponent } from '../../components/events/m01-events.component';
+import { M01DressCodeComponent } from '../../components/dress-code/m01-dress-code.component';
+import { M01GiftsComponent } from '../../components/gifts/m01-gifts.component';
+import { M01RsvpComponent } from '../../components/rsvp/m01-rsvp.component';
+import { M01ClosingComponent } from '../../components/closing/m01-closing.component';
 import { ModalComponent } from '../../shared/components/common/modal/modal.component';
 import { ConfirmationGuideStore } from '../../shared/services/confirmation-guide.store';
 import { ModalFlowService } from '../../shared/services/modal-flow.service';
@@ -16,19 +21,24 @@ import { InvitationInfoResponse, hasResponded } from '../../shared/interfaces/in
 import { shouldShowExpiredInvitationPage } from '../../shared/utils/confirmation-deadline';
 
 @Component({
-  selector: 'app-model-page',
+  selector: 'app-m01-page',
   standalone: true,
   imports: [
     CommonModule,
-    ModelHeroComponent,
-    ModelEventsComponent,
-    ModelGiftsComponent,
-    ModelRsvpComponent,
+    M01HeroComponent,
+    M01CalendarComponent,
+    M01CountdownComponent,
+    M01EventsComponent,
+    M01DressCodeComponent,
+    M01GiftsComponent,
+    M01RsvpComponent,
+    M01ClosingComponent,
     ModalComponent,
   ],
-  templateUrl: './model-page.component.html',
+  templateUrl: './m01-page.component.html',
 })
-export class ModelPageComponent implements OnInit {
+export class M01PageComponent implements OnInit {
+  readonly guide = MODEL_01_INFO.guide;
   showConfirmationGuide = false;
 
   private readonly destroyRef = inject(DestroyRef);

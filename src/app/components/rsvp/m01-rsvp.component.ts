@@ -1,44 +1,41 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { combineLatest, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
-import { MODEL_INFO } from '../../constants/model-info';
+import { M01_ICON_SIZE, M01_ICON_STROKE, M01_ICONS } from '../../constants/m01-icons';
+import { MODEL_01_INFO } from '../../constants/m01-info';
 import { ConfirmationModalHostComponent } from '../../shared/components/confirmations/confirmation-modal-host.component';
 import { ConfirmationStatusComponent } from '../../shared/components/confirmations/confirmation-status/confirmation-status.component';
 import { DeclinedStatusComponent } from '../../shared/components/confirmations/declined-status/declined-status.component';
 import { ErrorStatusComponent } from '../../shared/components/confirmations/error-status/error-status.component';
+import type { RsvpView } from '../../shared/interfaces/rsvp-view.interface';
 import { InvitationStateService } from '../../shared/services/invitation-state.service';
 import { ModalFlowService } from '../../shared/services/modal-flow.service';
 import {
-  InvitationInfoResponse,
   hasResponded,
   invitationStatusView,
 } from '../../shared/interfaces/invitation.interface';
 
-interface RsvpView {
-  invitationData: InvitationInfoResponse | null;
-  error: string | null;
-  isConfirmed: boolean;
-  isDeclined: boolean;
-}
-
 @Component({
-  selector: 'app-model-rsvp',
+  selector: 'app-m01-rsvp',
   standalone: true,
   imports: [
     CommonModule,
+    HugeiconsIconComponent,
     ConfirmationModalHostComponent,
     ConfirmationStatusComponent,
     DeclinedStatusComponent,
     ErrorStatusComponent,
   ],
-  templateUrl: './model-rsvp.component.html',
+  templateUrl: './m01-rsvp.component.html',
 })
-export class ModelRsvpComponent implements OnInit {
-  readonly weddingInfo = WEDDING_INFO;
-  readonly info = MODEL_INFO.rsvp;
+export class M01RsvpComponent implements OnInit {
+  readonly info = MODEL_01_INFO.rsvp;
+  readonly icons = M01_ICONS;
+  readonly iconSize = M01_ICON_SIZE;
+  readonly iconStroke = M01_ICON_STROKE;
   readonly view$: Observable<RsvpView>;
 
   isConfirmationModalVisible = false;
@@ -92,3 +89,4 @@ export class ModelRsvpComponent implements OnInit {
     this.isConfirmationModalVisible = false;
   }
 }
+

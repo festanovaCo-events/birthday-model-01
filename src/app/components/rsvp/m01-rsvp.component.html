@@ -1,0 +1,31 @@
+@if (view$ | async; as view) {
+  <section class="m01-rsvp">
+    @if (view.isConfirmed) {
+      <app-confirmation-status [invitationData]="view.invitationData" />
+    } @else if (view.isDeclined) {
+      <app-declined-status />
+    } @else if (view.error) {
+      <app-error-status [error]="view.error" />
+    } @else {
+      <div class="m01-rsvp__invite">
+        <div class="m01-rsvp__icon" aria-hidden="true">
+          <hugeicons-icon
+            [icon]="icons.rsvp"
+            [size]="iconSize.rsvp"
+            [strokeWidth]="iconStroke"
+          />
+        </div>
+        <h2 class="m01-rsvp__title">{{ info.title }}</h2>
+        <p class="m01-rsvp__text">
+          {{ info.text }}
+          <strong>{{ info.deadline }}</strong>
+        </p>
+        <button type="button" class="m01-button" (click)="openConfirmation()">
+          {{ info.buttonText }}
+        </button>
+      </div>
+    }
+  </section>
+}
+
+<app-confirmation-modal-host [show]="isConfirmationModalVisible" (close)="closeConfirmationModal()" />

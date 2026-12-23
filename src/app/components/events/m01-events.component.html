@@ -1,0 +1,17 @@
+<section class="m01-venue">
+  <div class="m01-venue__mark" aria-hidden="true">
+    <hugeicons-icon
+      [icon]="icons.venue"
+      [size]="iconSize.venue"
+      [strokeWidth]="iconStroke"
+    />
+  </div>
+  <p class="m01-venue__kicker">{{ venue.kicker }}</p>
+  <p class="m01-venue__time">{{ venue.time }}</p>
+  <h2 class="m01-venue__place">{{ venue.place }}</h2>
+  <p class="m01-venue__address">{{ venue.address }}</p>
+  <div class="m01-venue__actions">
+    <a class="m01-button" [href]="venue.mapsUrl" target="_blank" rel="noopener">{{ venue.mapsButton }}</a>
+    <a class="m01-button m01-button--ghost" [href]="venue.calendarUrl" target="_blank" rel="noopener">{{ venue.calendarButton }}</a>
+  </div>
+</section>
