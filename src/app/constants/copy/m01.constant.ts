@@ -3,7 +3,7 @@ import type { CountdownUnit } from '../identity/countdown-units.constant';
 export const MODEL_01_INFO = {
   hero: {
     kicker: 'Cumpleaños',
-    photoAlt: 'Katherina sentada con vestido azul',
+    photoAlt: 'Katherina con globos azules y un pastel de cumpleaños',
     playLabel: 'Dale play',
     pauseLabel: 'Pausar',
     progressLabel: 'Progreso de la canción',
