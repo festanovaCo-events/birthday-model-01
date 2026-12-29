@@ -49,13 +49,6 @@ export function formatLongDate(iso: string): string {
   return `${parts.day} de ${parts.monthName} de ${parts.year}`;
 }
 
-export function formatEventDateLabel(iso: string): string {
-  const parts = readZonedParts(iso);
-  const hour = String(parts.hour).padStart(2, '0');
-  const minute = String(parts.minute).padStart(2, '0');
-  return `${capitalize(parts.weekday)} ${parts.day} de ${capitalize(parts.monthName)} - ${hour}:${minute}`;
-}
-
 export function formatBannerDate(iso: string): string {
   const parts = readZonedParts(iso);
   const day = String(parts.day).padStart(2, '0');
@@ -112,16 +105,4 @@ export function buildGoogleCalendarUrl(input: {
   });
 
   return `https://calendar.google.com/calendar/render?${params.toString().replace('%2F', '/')}`;
-}
-
-export function instagramExploreUrl(hashtag: string): string {
-  const tag = hashtag.startsWith('#') ? hashtag.slice(1) : hashtag;
-  return `https://www.instagram.com/explore/tags/${encodeURIComponent(tag)}/`;
-}
-
-function capitalize(value: string): string {
-  if (!value) {
-    return value;
-  }
-  return value.charAt(0).toLocaleUpperCase('es-CO') + value.slice(1);
 }

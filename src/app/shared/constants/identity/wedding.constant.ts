@@ -2,17 +2,13 @@ import { ACTIVE_THEME } from '../../themes/active-theme';
 import {
   buildGoogleCalendarUrl,
   formatBannerDate,
-  formatEventDateLabel,
   formatHourMinute,
   formatLongDate,
   formatModelDate,
   formatModelTime,
-  instagramExploreUrl,
-  toGoogleCalendarStamp,
 } from '../../utils/wedding-datetime';
 
 const CELEBRANT_NAME = 'Katherina';
-const HASHTAG = '#Katherina20';
 const CALENDAR_DETAILS = 'Te esperamos para celebrar este cumpleaños.';
 const EVENT_DAY = '2027-03-26';
 const PARTY_START = at('21:30:00');
@@ -51,13 +47,11 @@ const DATE_PARTS = formatModelDate(PARTY_START);
 
 export const WEDDING_INFO = {
   entrance: entranceAnimation(),
-  documentTitle: `Invitación de ${CELEBRANT_NAME}`,
 
   couple: {
     husbandName: '',
     wifeName: CELEBRANT_NAME,
     fullName: CELEBRANT_NAME,
-    hashtag: HASHTAG,
   },
 
   confirmation: {
@@ -67,16 +61,12 @@ export const WEDDING_INFO = {
 
   dates: {
     bannerDate: formatBannerDate(PARTY_START),
-    weddingDate: PARTY_START,
     countdownDate: PARTY_START,
-    partyDate: formatEventDateLabel(PARTY_START),
     weekday: DATE_PARTS.dayOfWeek,
     month: DATE_PARTS.month,
     day: DATE_PARTS.day,
     year: DATE_PARTS.year,
     hoursLabel: `${formatHourMinute(PARTY_START)} a ${formatHourMinute(PARTY_END)}hs`,
-    partyDateTimeISO: toGoogleCalendarStamp(PARTY_START),
-    partyEndDateTimeISO: toGoogleCalendarStamp(PARTY_END),
   },
 
   quote: {
@@ -85,14 +75,9 @@ export const WEDDING_INFO = {
 
   events: {
     party: {
-      title: 'Fiesta',
       time: formatModelTime(PARTY_START),
       place: VENUE_PLACE,
       address: VENUE_ADDRESS,
-      location: VENUE_ADDRESS,
-      date: formatEventDateLabel(PARTY_START),
-      startsAt: PARTY_START,
-      endsAt: PARTY_END,
       mapsUrl: mapsUrl(`${VENUE_PLACE}, ${VENUE_ADDRESS}`),
       calendarUrl: calendarUrl('Fiesta', PARTY_START, PARTY_END, `${VENUE_PLACE}, ${VENUE_ADDRESS}`),
     },
@@ -104,16 +89,10 @@ export const WEDDING_INFO = {
     loop: true,
   },
 
-  assets: {
-    bannerImage: ACTIVE_THEME.assets.bannerImage,
-    decoration: ACTIVE_THEME.assets.decoration,
-  },
-
   animations: ACTIVE_THEME.animations,
 
   sections: {
     gifts: {
-      title: 'Regalo',
       description:
         'Para mí lo más importante es tu presencia, pero si quieres hacerme un regalo, te dejo mis datos bancarios:',
       aliasLabel: 'ALIAS',
@@ -122,15 +101,7 @@ export const WEDDING_INFO = {
       holder: 'Nombre',
     },
     dressCode: {
-      title: 'Dress Code',
       code: 'Formal - Elegante',
-    },
-    instagram: {
-      title: 'Fotos del día',
-      description: 'Invita a compartir las fotos de la celebración.',
-      buttonText: 'Ver en Instagram',
-      hashtag: HASHTAG,
-      url: instagramExploreUrl(HASHTAG),
     },
   },
 };

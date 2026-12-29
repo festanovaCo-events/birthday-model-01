@@ -26,13 +26,8 @@ describe('wedding datetime', () => {
     expect(WEDDING_INFO.dates.hoursLabel).toBe('21:30 a 05:00hs');
   });
 
-  it('builds calendar and instagram links from the celebrant and the party times', () => {
+  it('builds the calendar link from the celebrant and the party times', () => {
     expect(WEDDING_INFO.events.party.calendarUrl).toContain('20270327T023000Z');
     expect(WEDDING_INFO.events.party.calendarUrl).toContain('Cumplea%C3%B1os+de+Katherina');
-    expect(WEDDING_INFO.couple.hashtag).toBe('#Katherina20');
-    expect(WEDDING_INFO.sections.instagram.hashtag).toBe(WEDDING_INFO.couple.hashtag);
-    expect(WEDDING_INFO.sections.instagram.url).toBe(
-      'https://www.instagram.com/explore/tags/Katherina20/',
-    );
   });
 });
